@@ -45,7 +45,7 @@ class Book {
                 FROM books 
                 INNER JOIN authors ON books.author_id = authors.id 
                 WHERE books.title LIKE ? OR authors.name LIKE ? 
-                ORDER BY books.title ASC";
+                ORDER BY books.readers_count DESC";
         $stmt = $this->db->prepare($sql);
         $searchTerm = '%' . $query . '%';
         $stmt->execute([$searchTerm, $searchTerm]);
